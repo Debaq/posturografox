@@ -136,7 +136,7 @@ Todo va embebido en el binario.
 | Recurso | Licencia | Créditos |
 |---|---|---|
 | Música y efectos (`rust/assets/musica/*.ogg`) | CC-BY 4.0 y CC0 1.0, según el archivo | Autor, fuente y licencia de cada uno en [`rust/assets/musica/CREDITOS.txt`](rust/assets/musica/CREDITOS.txt). Los CC-BY 4.0 exigen atribución: ese archivo tiene que viajar con el programa |
-| Sprites y fondos (`rust/assets/*.png`, `*.jpeg`) | **Sin registrar** | Falta anotar origen y licencia |
+| Sprites y fondos (`rust/assets/*.png`, `*.jpeg`) | MIT, igual que el proyecto | Obra propia de Nicolás Baier Quezada |
 
 ## Compilar y ejecutar
 
