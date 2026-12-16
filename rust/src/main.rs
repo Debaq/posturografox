@@ -2,6 +2,7 @@ mod almacenamiento;
 mod app;
 mod calibracion;
 mod config;
+mod creditos;
 mod datos;
 mod descubrimiento;
 mod espectro;

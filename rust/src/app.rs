@@ -406,6 +406,8 @@ pub struct PosturografoxApp {
     // Todas las opciones ajustables del programa (ver src/config.rs)
     config: Config,
     mostrar_config: bool,
+    /// Ventana "Acerca de": versión, licencia y avisos de terceros.
+    mostrar_creditos: bool,
 
     // Conexión
     puertos: Vec<String>,
@@ -557,6 +559,7 @@ impl Default for PosturografoxApp {
         let config = Config::default();
         Self {
             mostrar_config: false,
+            mostrar_creditos: false,
 
             puertos,
             puerto_seleccionado,
@@ -2513,7 +2516,20 @@ impl eframe::App for PosturografoxApp {
                 ui.painter().circle_filled(rect.center(), 4.0, color);
                 ui.label(&self.estado);
                 ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
-                    ui.label(egui::RichText::new(format!("v{VERSION}")).small().color(Color32::from_gray(150)));
+                    let acerca = ui
+                        .add(
+                            egui::Label::new(
+                                egui::RichText::new(format!("v{VERSION} · ℹ Acerca de"))
+                                    .small()
+                                    .color(Color32::from_gray(150)),
+                            )
+                            .sense(egui::Sense::click()),
+                        )
+                        .on_hover_cursor(egui::CursorIcon::PointingHand)
+                        .on_hover_text("Versión, licencia y avisos de licencias de terceros");
+                    if acerca.clicked() {
+                        self.mostrar_creditos = !self.mostrar_creditos;
+                    }
                     if self.muestras_perdidas > 0 {
                         ui.label(
                             egui::RichText::new(format!("⚠ {} muestras perdidas", self.muestras_perdidas))
@@ -2532,6 +2548,7 @@ impl eframe::App for PosturografoxApp {
         crate::config::ventana(ui.ctx(), &mut self.config, &mut self.mostrar_config, VERDE);
         self.ventana_calibracion(ui.ctx());
         self.ventana_historial(ui.ctx());
+        crate::creditos::ventana(ui.ctx(), &mut self.mostrar_creditos, VERSION, AZUL);
         self.pacientes.ui(ui.ctx(), &mut self.mostrar_pacientes);
         // Después de la ventana: si ahí se eligió otra ficha, el identificador
         // que usan el CSV, el informe y el historial local cambia en este mismo
