@@ -20,7 +20,7 @@ aplicaciones son una suite y comparten una ficha por persona. Ver
 Posturografox se distribuye bajo licencia **MIT** (ver [`LICENSE`](LICENSE)).
 Las tablas listan lo que hace falta para compilarlo, cargarle el firmware a la
 plataforma y empaquetarlo, con la licencia de cada pieza. Las licencias de los
-crates salen de `cargo metadata` sobre el `Cargo.lock` de la versión 0.2.1.
+crates salen de `cargo metadata` sobre el `Cargo.lock` de la versión 0.2.2.
 
 ### Hardware
 
